@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logowanie – ResiShare</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">ResiShare</a>
+<nav class="main"><a class="link" href="index.html">Strona główna</a><a class="btn" href="rejestracja.html">Załóż konto</a></nav></div></header>
+<main class="wrap"><form class="card auth" id="f" novalidate>
+<h1>Zaloguj się</h1><p class="mute">Witaj ponownie, sąsiedzie.</p>
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="email" placeholder="jan@osiedle.pl">
+<label for="pw">Hasło</label><input id="pw" type="password" autocomplete="current-password">
+<p class="err" id="err" role="alert"></p>
+<button class="btn" type="submit">Zaloguj się</button>
+<p class="mute" style="text-align:center;margin-top:1rem">Nie masz konta? <a href="rejestracja.html">Zarejestruj się</a></p>
+</form></main>
+<script>
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+var em=document.getElementById("em").value.trim(),pw=document.getElementById("pw").value,err=document.getElementById("err");
+if(!em||em.indexOf("@")<1){err.textContent="Podaj poprawny adres e-mail.";return}
+if(pw.length<1){err.textContent="Podaj hasło.";return}
+/* TODO: tutaj później logowanie przez Supabase Auth */
+location.href="panel.html"});
+</script></body></html>
