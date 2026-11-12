@@ -1,32 +1,56 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rejestracja – ResiShare</title><link rel="stylesheet" href="style.css"></head>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejestracja – ResiShare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html">ResiShare</a>
-<nav class="main"><a class="link" href="index.html">Strona główna</a><a class="btn ghost" href="logowanie.html">Zaloguj się</a></nav></div></header>
-<main class="wrap"><form class="card auth" id="f" novalidate>
-<h1>Załóż konto</h1><p class="mute">Dołącz do sąsiadów ze swojego osiedla.</p>
-<label for="nm">Imię i nazwisko</label><input id="nm" autocomplete="name">
-<label for="em">E-mail</label><input id="em" type="email" autocomplete="email">
-<label for="pw">Hasło (min. 8 znaków)</label><input id="pw" type="password" autocomplete="new-password">
-<label for="pw2">Powtórz hasło</label><input id="pw2" type="password" autocomplete="new-password">
-<label for="code">Kod zaproszenia do osiedla</label><input id="code" placeholder="np. LIPOWA-24">
-<p class="mute">Kod otrzymasz od administratora osiedla – potwierdza, że jesteś sąsiadem.</p>
-<label class="row" style="justify-content:flex-start;color:var(--ink)"><input type="checkbox" id="ok" style="width:auto"> Akceptuję regulamin</label>
-<p class="err" id="err" role="alert"></p>
-<button class="btn" type="submit">Utwórz konto</button>
-<p class="mute" style="text-align:center;margin-top:1rem">Masz już konto? <a href="logowanie.html">Zaloguj się</a></p>
-</form></main>
-<script>
-var g=function(i){return document.getElementById(i)};
-g("f").addEventListener("submit",function(e){e.preventDefault();var m="";
-if(!g("nm").value.trim())m="Podaj imię i nazwisko.";
-else if(g("em").value.indexOf("@")<1)m="Podaj poprawny adres e-mail.";
-else if(g("pw").value.length<8)m="Hasło musi mieć co najmniej 8 znaków.";
-else if(g("pw").value!==g("pw2").value)m="Hasła nie są takie same.";
-else if(!g("code").value.trim())m="Podaj kod zaproszenia do osiedla.";
-else if(!g("ok").checked)m="Zaakceptuj regulamin.";
-g("err").textContent=m;
-/* TODO: tutaj później rejestracja przez Supabase Auth */
-if(!m)location.href="panel.html"});
-</script></body></html>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">ResiShare</a>
+    <nav class="main">
+      <a class="link" href="index.html">Strona główna</a>
+      <a class="btn ghost" href="logowanie.html">Zaloguj się</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="card auth" id="f" novalidate>
+    <h1>Załóż konto</h1>
+    <p class="mute">Dołącz do sąsiadów ze swojego osiedla.</p>
+    
+    <label for="nm">Imię i nazwisko</label>
+    <input id="nm" autocomplete="name">
+    
+    <label for="em">E-mail</label>
+    <input id="em" type="email" autocomplete="email">
+    
+    <label for="pw">Hasło (min. 8 znaków)</label>
+    <input id="pw" type="password" autocomplete="new-password">
+    
+    <label for="pw2">Powtórz hasło</label>
+    <input id="pw2" type="password" autocomplete="new-password">
+    
+    <label for="code">Kod zaproszenia do osiedla</label>
+    <input id="code" placeholder="np. LIPOWA-24">
+    <p class="mute">Kod otrzymasz od administratora osiedla – potwierdza, że jesteś sąsiadem.</p>
+    
+    <label class="row" style="justify-content:flex-start;color:var(--ink)">
+      <input type="checkbox" id="ok" style="width:auto"> Akceptuję regulamin
+    </label>
+    
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Utwórz konto</button>
+    
+    <p class="mute" style="text-align:center;margin-top:1rem">
+      Masz już konto? <a href="logowanie.html">Zaloguj się</a>
+    </p>
+  </form>
+</main>
+
+<script type="module" src="rejestracja.js"></script>
+</body>
+</html>
