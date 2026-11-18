@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wybór pokoju – ResiShare</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="pokoje.html">ResiShare</a>
+<nav class="main"><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html" id="out">Wyloguj</a></nav></div></header>
+<main class="wrap"><section class="block">
+<h1>Wybierz pokój</h1><p class="mute">Pokój to grupa sąsiedzka. Po wyborze zobaczysz przedmioty tylko z tego osiedla.</p>
+<div class="grid" id="rooms" style="margin-top:1rem"></div>
+<div class="row" style="justify-content:flex-start;margin-top:1.5rem"><button class="btn ghost" id="nbtn">Utwórz nowy pokój</button></div>
+<div class="card" id="nform" hidden style="margin-top:1rem;max-width:420px"><h3>Nowy pokój</h3>
+<label for="nn">Nazwa pokoju</label><input id="nn" placeholder="np. Osiedle Brzozowa">
+<p class="err" id="err" role="alert"></p><button class="btn" id="nsave">Utwórz</button></div>
+</section></main>
+<script src="data.js"></script><script src="pokoje.js"></script></body></html>

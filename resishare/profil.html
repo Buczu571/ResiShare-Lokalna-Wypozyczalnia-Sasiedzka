@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title> – ResiShare</title><link rel="stylesheet" href="style.css"><script src="guard.js"></script></head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="panel.html">ResiShare</a>
+<nav class="main"><a class="link" href="panel.html">Przedmioty</a><a class="link" href="rezerwacje.html">Rezerwacje</a>
+<a class="link" href="wiadomosci.html">Czat <span class="badge">1</span></a><a class="link" href="powiadomienia.html">Alerty <span class="badge">3</span></a>
+<a class="link" href="profil.html" aria-current="page">Profil</a><a class="link" href="pokoje.html" title="Zmień pokój">🏘️ <span data-room></span></a><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html">Wyloguj</a></nav></div></header>
+<main class="wrap">
+<section class="block"><h1>Mój profil</h1>
+<div class="card"><div class="row"><div><h2>Jan Kowalski</h2><p class="mute">Osiedle Lipowa, blok C</p></div><div><span class="stars">★★★★★</span> <b>4,8</b><div class="mute">Panel zaufania</div></div></div>
+<div class="row" style="justify-content:flex-start;margin-top:.5rem"><span class="tag">Terminowość zwrotów 96%</span><span class="tag">12 wypożyczeń</span><span class="tag">3 przedmioty</span></div></div>
+<h2 style="margin-top:1.5rem">Moje rezerwacje</h2>
+<div class="seg" id="rs"><button class="on" data-s="a">Aktywne</button><button data-s="h">Historia</button></div>
+<div id="rl"></div>
+<div class="card" id="rate" hidden><h3>Oceń wypożyczenie</h3><div class="stars" id="stars" style="font-size:1.8rem"></div>
+<label for="rc">Komentarz</label><textarea id="rc" rows="2"></textarea>
+<label class="chk"><input type="checkbox" checked> Zwrócono na czas</label>
+<button class="btn" id="rsend">Wyślij ocenę</button></div></section>
+</main><footer class="foot">ResiShare · Projekt IT A*</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="profil.js"></script></body></html>
