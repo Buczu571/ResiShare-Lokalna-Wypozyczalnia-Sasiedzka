@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title> – ResiShare</title><link rel="stylesheet" href="style.css"><script src="guard.js"></script></head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="panel.html">ResiShare</a>
+<nav class="main"><a class="link" href="panel.html" aria-current="page">Przedmioty</a><a class="link" href="rezerwacje.html">Rezerwacje</a>
+<a class="link" href="wiadomosci.html">Czat <span class="badge">1</span></a><a class="link" href="powiadomienia.html">Alerty <span class="badge">3</span></a>
+<a class="link" href="profil.html">Profil</a><a class="link" href="pokoje.html" title="Zmień pokój">🏘️ <span data-room></span></a><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html">Wyloguj</a></nav></div></header>
+<main class="wrap">
+<section class="block"><a href="panel.html">← Wróć do przedmiotów</a>
+<form class="card" id="f" novalidate style="max-width:520px;margin-top:1rem"><h1>Dodaj przedmiot</h1><p class="mute">Trafi do pokoju: <b data-room></b></p>
+<label for="nn">Nazwa</label><input id="nn" placeholder="np. Wiertarka udarowa">
+<label for="nc">Kategoria</label><select id="nc"><option>Narzędzia</option><option>Ogród</option><option>Sprzęt</option><option>Dom</option><option>Inne</option></select>
+<label for="nd">Opis i zasady wypożyczenia</label><textarea id="nd" rows="3" placeholder="Stan, akcesoria, zasady zwrotu…"></textarea>
+<p class="err" id="err" role="alert"></p><button class="btn" type="submit">Dodaj przedmiot</button></form></section>
+</main><footer class="foot">ResiShare · Projekt IT A*</footer>
+<script src="data.js"></script><script src="dodaj.js"></script></body></html>

@@ -13,14 +13,12 @@ g("f").addEventListener("submit", async function(e) {
   var em = g("em").value.trim();
   var pw = g("pw").value;
   var pw2 = g("pw2").value;
-  var code = g("code").value.trim();
   var ok = g("ok").checked;
 
   if (!name) m = "Podaj imię i nazwisko.";
   else if (em.indexOf("@") < 1) m = "Podaj poprawny adres e-mail.";
   else if (pw.length < 8) m = "Hasło musi mieć co najmniej 8 znaków.";
   else if (pw !== pw2) m = "Hasła nie są takie same.";
-  else if (!code) m = "Podaj kod zaproszenia do osiedla.";
   else if (!ok) m = "Zaakceptuj regulamin.";
 
   g("err").textContent = m;
@@ -36,7 +34,6 @@ g("f").addEventListener("submit", async function(e) {
     options: {
       data: {
         full_name: name,
-        invite_code: code
       }
     }
   });

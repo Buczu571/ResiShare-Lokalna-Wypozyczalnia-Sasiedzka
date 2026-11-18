@@ -1,9 +1,8 @@
-/* Dane przykładowe – później zastąpi je zapytanie do bazy (Supabase) */
-var ITEMS=[["🛠️","Wiertarka udarowa","Narzędzia","Anna (kl. B)","4.9"],["💦","Myjka ciśnieniowa","Ogród","Marek (dom 7)","4.6"],
-["🪜","Drabina 3 m","Narzędzia","Ewa (kl. A)","4.8"],["📽️","Rzutnik","Sprzęt","Piotr (kl. C)","4.4"],
-["🌱","Kosiarka","Ogród","Marek (dom 7)","4.7"],["🧹","Odkurzacz piorący","Dom","Ewa (kl. A)","4.5"]];
-var grid=document.getElementById("grid"),q=document.getElementById("q");
+var q=document.getElementById("q"),grid=document.getElementById("grid"),all=DB.items(ROOM);
+document.getElementById("s1").textContent=all.length;
+document.getElementById("s2").textContent=DB.resv().filter(function(r){return r.room===ROOM&&r.by==="Jan"&&DB.active(r)&&r.to>=DB.today()}).length;
 function render(){var s=q.value.toLowerCase();
-var l=ITEMS.filter(function(i){return i[1].toLowerCase().indexOf(s)>-1});
-grid.innerHTML=l.length?l.map(function(i){return '<article class="card"><div class="thumb">'+i[0]+'</div><h3>'+i[1]+'</h3><div class="mute">'+i[3]+'</div><div class="row" style="margin:.4rem 0"><span class="stars">★ '+i[4]+'</span><span class="tag">'+i[2]+'</span></div><a class="btn" style="width:100%;text-align:center" href="#">Zarezerwuj</a></article>'}).join(""):'<p class="mute">Brak wyników.</p>'}
+var l=all.filter(function(i){return i.name.toLowerCase().indexOf(s)>-1});
+if(!l.length){grid.innerHTML='<p class="empty">'+(all.length?'Brak wyników.':'W tym pokoju nie ma jeszcze przedmiotów. Dodaj pierwszy!')+'</p>';return}
+grid.innerHTML=l.map(function(i){return '<article class="card"><div class="thumb">'+DB.esc(i.emoji)+'</div><h3>'+DB.esc(i.name)+'</h3><div class="mute">'+DB.esc(i.owner)+'</div><div class="row" style="margin:.4rem 0"><span class="stars">'+(i.rating?'★ '+i.rating:'Nowy')+'</span><span class="tag">'+DB.esc(i.cat)+'</span></div><a class="btn" style="width:100%;text-align:center" href="przedmiot.html?id='+i.id+'">Zarezerwuj</a></article>'}).join("")}
 q.addEventListener("input",render);render();
