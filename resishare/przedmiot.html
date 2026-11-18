@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title> – ResiShare</title><link rel="stylesheet" href="style.css"><script src="guard.js"></script></head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="panel.html">ResiShare</a>
+<nav class="main"><a class="link" href="panel.html" aria-current="page">Przedmioty</a><a class="link" href="rezerwacje.html">Rezerwacje</a>
+<a class="link" href="wiadomosci.html">Czat <span class="badge">1</span></a><a class="link" href="powiadomienia.html">Alerty <span class="badge">3</span></a>
+<a class="link" href="profil.html">Profil</a><a class="link" href="pokoje.html" title="Zmień pokój">🏘️ <span data-room></span></a><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html">Wyloguj</a></nav></div></header>
+<main class="wrap">
+<section class="block"><a href="panel.html">← Wróć do przedmiotów</a>
+<div class="card" style="margin-top:1rem"><div class="row"><h1 id="dn"></h1><span class="tag" id="dt"></span></div><p class="mute" id="dd"></p><p id="dw"></p></div>
+<div class="card" style="margin-top:1rem"><div class="row"><h2 id="mon"></h2><span class="row"><button class="btn ghost sm" id="pm" aria-label="Poprzedni miesiąc">‹</button><button class="btn ghost sm" id="nm" aria-label="Następny miesiąc">›</button></span></div>
+<div class="cal" id="cal"></div><p class="mute" id="rng"></p>
+<label for="note">Wiadomość do właściciela (opcjonalnie)</label><input id="note" placeholder="np. odbiorę o 17">
+<button class="btn" id="book" disabled style="margin-top:.8rem">Zarezerwuj</button></div></section>
+<div class="toast" id="toast" role="status"></div>
+</main><footer class="foot">ResiShare · Projekt IT A*</footer>
+<script src="data.js"></script><script src="przedmiot.js"></script></body></html>

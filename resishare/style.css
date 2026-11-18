@@ -52,3 +52,20 @@ nav.main a.link .badge{margin-left:.2rem}
 .chk input{width:auto}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:1.5rem;background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px;display:none}
 @media (max-width:640px){.chat{grid-template-columns:1fr}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal span.h{font-size:.75rem;color:var(--mute)}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:6px;padding:0;font:inherit;cursor:pointer}
+.cal button:disabled{cursor:not-allowed;opacity:.45}
+.cal button.busy{background:#f4dccb;color:#7a3306;text-decoration:line-through;opacity:1}
+.cal button.sel{background:var(--pri);color:var(--priink);border-color:var(--pri)}
+.tag.no{background:#f4dccb;color:#7a3306}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:.35rem .8rem;font-size:.85rem}
+.empty{color:var(--mute);padding:1rem 0}
+.tw{overflow-x:auto;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;background:var(--surf);border:1px solid var(--line)}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:middle}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+td .btn{margin-right:.3rem}
+.btn.del{border-color:var(--warn);color:var(--warn)}
+.adm-note{background:var(--soft);border-radius:8px;padding:.5rem .8rem;font-size:.9rem;margin-bottom:1rem}

@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title> – ResiShare</title><link rel="stylesheet" href="style.css"></head>
+<title> – ResiShare</title><link rel="stylesheet" href="style.css"><script src="guard.js"></script></head>
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="panel.html">ResiShare</a>
 <nav class="main"><a class="link" href="panel.html" aria-current="page">Przedmioty</a><a class="link" href="rezerwacje.html">Rezerwacje</a>
 <a class="link" href="wiadomosci.html">Czat <span class="badge">1</span></a><a class="link" href="powiadomienia.html">Alerty <span class="badge">3</span></a>
-<a class="link" href="profil.html">Profil</a><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html">Wyloguj</a></nav></div></header>
+<a class="link" href="profil.html">Profil</a><a class="link" href="pokoje.html" title="Zmień pokój">🏘️ <span data-room></span></a><span class="mute">Cześć, Jan</span><a class="btn ghost" href="index.html">Wyloguj</a></nav></div></header>
 <main class="wrap">
-<section class="block"><h1>Osiedle Lipowa</h1><p class="mute">Cześć, Jan! Oto co dzieje się u sąsiadów.</p>
-<div class="stats"><div class="card"><b>24</b>przedmioty na osiedlu</div><div class="card"><b>2</b>Twoje rezerwacje</div><div class="card"><b>4,8 ★</b>Twoja ocena zaufania</div></div></section>
-<section class="block"><div class="row"><h2>Dostępne przedmioty</h2><a class="btn" href="#">Dodaj przedmiot</a></div>
+<section class="block"><h1 data-room></h1><p class="mute">Cześć, Jan! Oto co dzieje się u sąsiadów.</p>
+<div class="stats"><div class="card"><b id="s1">0</b>przedmioty na osiedlu</div><div class="card"><b id="s2">0</b>Twoje rezerwacje</div><div class="card"><b>4,8 ★</b>Twoja ocena zaufania</div></div></section>
+<section class="block"><div class="row"><h2>Dostępne przedmioty</h2><a class="btn" href="dodaj.html">Dodaj przedmiot</a></div>
 <input id="q" placeholder="Szukaj przedmiotu…" aria-label="Szukaj" style="margin:.8rem 0"><div class="grid" id="grid"></div></section>
 </main><footer class="foot">ResiShare · Projekt IT A*</footer>
-<script src="panel.js"></script></body></html>
+<script src="data.js"></script><script src="panel.js"></script></body></html>
